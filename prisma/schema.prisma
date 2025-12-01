@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" 
+  url      = env("DATABASE_URL")
+}
+
+model controles {
+  id        Int     @id @default(autoincrement())
+  nome      String
+  tipo      String
+  raca      String
+  idade     Int
+  peso      Int
+  proprietario   String
+  vacinado  String
+
+  @@map("controles")
+}
